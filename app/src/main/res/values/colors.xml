@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Background changed to white per user request; original WCAG AAA
+         true-black design (specs/function4.md) is superseded here. Note:
+         yellow-on-white is poor contrast and this loses the OLED
+         power-saving benefit of true black — kept as-is per explicit user
+         instruction, see conversation history. -->
+    <color name="background_black">#FFFFFF</color>
+    <color name="safety_yellow">#FFD700</color>
+    <color name="pure_white">#FFFFFF</color>
+    <color name="status_success_green">#39FF14</color>
+    <color name="status_error_red">#FF3131</color>
+</resources>

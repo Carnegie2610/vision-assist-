@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_black">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/cameraPreview"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- High-contrast status bar: specs/function4.md §2 mockup -->
+    <LinearLayout
+        android:id="@+id/statusBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/background_black"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/status_initializing"
+            android:textColor="@color/pure_white"
+            android:textSize="@dimen/text_size_status_bar"
+            android:fontFamily="sans-serif-black"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/batteryText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/battery_placeholder"
+            android:textColor="@color/pure_white"
+            android:textSize="@dimen/text_size_status_bar"
+            android:fontFamily="sans-serif-black"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Viewfinder outline: specs/function4.md §2 "massive Safety-Yellow dotted outline" -->
+    <View
+        android:id="@+id/viewfinderOutline"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/viewfinder_outline"
+        app:layout_constraintTop_toBottomOf="@id/statusBar"
+        app:layout_constraintBottom_toTopOf="@id/readoutBanner"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_percent="0.8"
+        app:layout_constraintHeight_percent="0.45"
+        app:layout_constraintVertical_bias="0.5" />
+
+    <!-- Reading progress bar: specs/function4.md §3B "massive green progress
+         bar advances along the bottom of the viewfinder, matching the audio
+         playback position" -->
+    <ProgressBar
+        android:id="@+id/readingProgressBar"
+        style="@android:style/Widget.ProgressBar.Horizontal"
+        android:layout_width="0dp"
+        android:layout_height="12dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="8dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="@color/status_success_green"
+        android:progressBackgroundTint="@color/pure_white"
+        app:layout_constraintTop_toBottomOf="@id/viewfinderOutline"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Current readout banner: adapted from spec's "CURRENT SCAN" banner for
+         Reader Mode. Capped to 3 lines with ellipsis — OCR summaries can be
+         full paragraphs (unlike the spec's short "TEN DOLLARS" example),
+         and an unbounded height here previously pushed the banner to fill
+         the entire screen. Full text is always spoken aloud regardless of
+         what's visually truncated here. -->
+    <TextView
+        android:id="@+id/readoutBanner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/readout_placeholder"
+        android:textColor="@color/safety_yellow"
+        android:textSize="@dimen/text_size_body"
+        android:fontFamily="sans-serif-black"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:maxLines="3"
+        android:ellipsize="end"
+        app:layout_constraintBottom_toTopOf="@id/gestureGuidance"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Gesture guidance: specs/function4.md §2 "massive touch targeting guidance" -->
+    <TextView
+        android:id="@+id/gestureGuidance"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/background_black"
+        android:paddingVertical="16dp"
+        android:text="@string/gesture_guidance"
+        android:textColor="@color/pure_white"
+        android:textSize="@dimen/text_size_body"
+        android:fontFamily="sans-serif-black"
+        android:textStyle="bold"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VisionAssist</string>
+    <string name="status_initializing">STATUS: INITIALIZING</string>
+    <string name="status_online_fps">STATUS: ONLINE (%1$d FPS)</string>
+    <string name="status_camera_permission_denied">STATUS: CAMERA PERMISSION DENIED</string>
+    <string name="status_camera_init_failed">STATUS: CAMERA INIT FAILED</string>
+    <string name="battery_placeholder">Battery: --%</string>
+    <string name="battery_format">Battery: %1$d%%</string>
+    <string name="readout_placeholder">Ready to scan</string>
+    <string name="gesture_guidance">DOUBLE-TAP TO READ · TWO FINGERS TO REWIND/SKIP</string>
+
+    <string name="option_reader_mode">Reader Mode</string>
+    <string name="option_saved_history">Saved History</string>
+    <string name="onboarding_guidance">SWIPE TO CHOOSE · DOUBLE-TAP TO SELECT</string>
+    <string name="onboarding_spoken_intro">VisionAssist. Swipe to choose. Reader Mode.</string>
+
+    <string name="saved_history_title">Saved History</string>
+    <string name="saved_history_empty">No saved documents yet.</string>
+    <string name="saved_history_guidance">SWIPE TO BROWSE · DOUBLE-TAP TO REPLAY</string>
+    <string name="saved_history_position_format">Item %1$d of %2$d</string>
+</resources>

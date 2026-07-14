@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- specs/function4.md §1B: body text minimum 24pt, headers up to 36pt -->
+    <dimen name="text_size_body">24sp</dimen>
+    <dimen name="text_size_header">36sp</dimen>
+    <dimen name="text_size_status_bar">18sp</dimen>
+</resources>
