@@ -1,12 +1,49 @@
-*.iml
+# ---- Gradle ----
 .gradle/
-/local.properties
-/.idea/
-.DS_Store
-/build
 build/
-/captures
-.externalNativeBuild
-.cxx
+!gradle/wrapper/gradle-wrapper.jar
+
+# ---- Kotlin ----
+.kotlin/
+
+# ---- Local configuration (SDK paths, machine-specific) ----
 local.properties
+
+# ---- Android Studio / IntelliJ ----
+.idea/
+*.iml
+*.ipr
+*.iws
+/captures
+.navigation/
+
+# ---- Native builds ----
+.externalNativeBuild/
+.cxx/
+
+# ---- Build outputs ----
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# ---- Signing keys (never commit) ----
+*.jks
+*.keystore
+keystore.properties
+
+# ---- Logs, dumps, profiling ----
+*.log
 *.hprof
+
+# ---- Secrets / env ----
+.env
+google-services.json
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+
+# ---- Claude Code local settings ----
+.claude/settings.local.json
